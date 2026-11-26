@@ -22,6 +22,20 @@ public class SimulationMap {
         entities.put(newEntityPosition, entity);
     }
 
+    public Collection<Entity> getAllEntities() {
+        return Collections.unmodifiableCollection(entities.values());
+    }
+
+    public List<Creature> getAllCreatures() {
+        List<Creature> result = new ArrayList<>();
+        for (Entity entity : getAllEntities()) {
+            if (entity instanceof Creature) {
+                result.add((Creature) entity);
+            }
+        }
+        return result;
+    }
+
     public Optional<Entity> getEntity(Position position) {
         return Optional.ofNullable(entities.get(position));
     }
