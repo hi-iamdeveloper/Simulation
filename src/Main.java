@@ -1,21 +1,26 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        SimulationMap map = new SimulationMap(10, 5);
+        Simulation simulation = new Simulation(20, 10);
+        SimulationMap map = simulation.getMap();
 
-        Herbivore rabbit = new Herbivore();
-        Grass grass = new Grass();
+        map.placeEntity(new Rock(), new Position(3, 3));
+        map.placeEntity(new Rock(), new Position(12, 2));
+        map.placeEntity(new Rock(), new Position(7, 7));
 
-        map.placeEntity(rabbit, new Position(1, 2));
-        map.placeEntity(grass, new Position(7, 2));
+        map.placeEntity(new Herbivore(), new Position(10, 5));
+        map.placeEntity(new Herbivore(), new Position(2, 8));
+        map.placeEntity(new Herbivore(), new Position(17, 4));
+        map.placeEntity(new Herbivore(), new Position(5, 1));
 
-        Renderer renderer = new Renderer();
+        map.placeEntity(new Predator(), new Position(4, 2));
 
-        for (int turn = 0; turn < 10; turn++) {
-            System.out.println("=== Ход " + turn + " ===");
-            renderer.render(map);
-            System.out.println();
+        map.placeEntity(new Grass(), new Position(7, 2));
+        map.placeEntity(new Grass(), new Position(14, 4));
+        map.placeEntity(new Grass(), new Position(5, 8));
 
-            rabbit.makeMove(map);
-        }
+        new InputListener(simulation).start();
+        simulation.startSimulation();
     }
 }

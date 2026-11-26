@@ -4,6 +4,8 @@ import java.util.Optional;
 
 public class Herbivore extends Creature {
 
+    private static final int FLEE_RADIUS = 3;
+
     private final BfsPathFinder finder = new BfsPathFinder();
 
     public Herbivore() {
@@ -18,6 +20,12 @@ public class Herbivore extends Creature {
         }
         Position myPos = myPosOpt.get();
 
+        Optional<Position> predatorPosOpt = findNearestPredator(myPos, map);
+        if (predatorPosOpt.isPresent()) {
+            fleeFrom(myPos, predatorPosOpt.get(), map);
+            return;
+        }
+
         Optional<Position> targetOpt = findNearestGrass(myPos, map);
         if (targetOpt.isEmpty()) {
             return;
@@ -30,6 +38,72 @@ public class Herbivore extends Creature {
         }
 
         stepTowards(myPos, target, map);
+    }
+
+    private Optional<Position> findNearestPredator(Position from, SimulationMap map) {
+        Position nearest = null;
+        int minDistance = Integer.MAX_VALUE;
+
+        for (Entity entity : map.getAllEntities()) {
+            if (entity instanceof Predator) {
+                Optional<Position> posOpt = map.getPosition(entity);
+                if (posOpt.isEmpty()) {
+                    continue;
+                }
+                Position pos = posOpt.get();
+                int distance = from.distanceTo(pos);
+                if (distance <= FLEE_RADIUS && distance < minDistance) {
+                    minDistance = distance;
+                    nearest = pos;
+                }
+            }
+        }
+        return Optional.ofNullable(nearest);
+    }
+
+    private void fleeFrom(Position myPos, Position predatorPos, SimulationMap map) {
+        int dx = myPos.x() - predatorPos.x();
+        int dy = myPos.y() - predatorPos.y();
+
+        int stepX = Integer.signum(dx);
+        int stepY = Integer.signum(dy);
+
+        Position fleeTarget = new Position(
+                myPos.x() + stepX,
+                myPos.y() + stepY
+        );
+
+        if (!map.isInBounds(fleeTarget) || !map.isCellEmpty(fleeTarget)) {
+            fleeTarget = findAlternativeFleeTarget(myPos, predatorPos, map);
+        }
+
+        if (fleeTarget != null) {
+            map.moveEntity(this, fleeTarget);
+        }
+    }
+
+    private Position findAlternativeFleeTarget(Position myPos, Position predatorPos, SimulationMap map) {
+        List<Position> candidates = List.of(
+                new Position(myPos.x() + 1, myPos.y()),
+                new Position(myPos.x() - 1, myPos.y()),
+                new Position(myPos.x(), myPos.y() + 1),
+                new Position(myPos.x(), myPos.y() - 1)
+        );
+
+        Position best = null;
+        int bestDistance = -1;
+
+        for (Position candidate : candidates) {
+            if (!map.isInBounds(candidate) || !map.isCellEmpty(candidate)) {
+                continue;
+            }
+            int distance = candidate.distanceTo(predatorPos);
+            if (distance > bestDistance) {
+                bestDistance = distance;
+                best = candidate;
+            }
+        }
+        return best;
     }
 
     private Optional<Position> findNearestGrass(Position from, SimulationMap map) {

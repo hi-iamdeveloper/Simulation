@@ -1,8 +1,21 @@
-public class MoveCreaturesAction {
+import java.util.List;
 
+public class MoveCreaturesAction implements Action {
+
+    @Override
     public void execute(SimulationMap map) {
-        for (Creature creature : map.getAllCreatures()) {
-            creature.makeMove(map);
+        List<Creature> creatures = map.getAllCreatures();
+
+        for (Creature creature : creatures) {
+            if (creature instanceof Predator) {
+                creature.makeMove(map);
+            }
+        }
+
+        for (Creature creature : creatures) {
+            if (creature instanceof Herbivore) {
+                creature.makeMove(map);
+            }
         }
     }
 }
