@@ -11,4 +11,10 @@ public abstract class Entity {
     public char getSymbol() {
         return symbol;
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName();
+    }
+
 }
