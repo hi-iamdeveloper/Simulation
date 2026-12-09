@@ -94,11 +94,11 @@ public class SimulationMap {
         return Collections.unmodifiableCollection(entities.values());
     }
 
-    public List<Creature> getAllCreatures() {
-        List<Creature> result = new ArrayList<>();
-        for (Entity entity : getAllEntities()) {
-            if (entity instanceof Creature) {
-                result.add((Creature) entity);
+    public <T extends Entity> List<T> getEntities(Class<T> type) {
+        List<T> result = new ArrayList<>();
+        for (Entity e : entities.values()) {
+            if (type.isInstance(e)) {
+                result.add(type.cast(e));
             }
         }
         return result;
