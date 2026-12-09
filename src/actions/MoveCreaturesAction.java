@@ -1,3 +1,10 @@
+package actions;
+
+import entities.Creature;
+import entities.Herbivore;
+import entities.Predator;
+import map.SimulationMap;
+
 import java.util.List;
 
 public class MoveCreaturesAction implements Action {

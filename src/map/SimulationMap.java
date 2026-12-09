@@ -1,3 +1,9 @@
+package map;
+
+import entities.Creature;
+import entities.Entity;
+import position.Position;
+
 import java.util.*;
 
 public class SimulationMap {
@@ -33,7 +39,12 @@ public class SimulationMap {
     }
 
     public void placeEntity(Entity entity, Position position) {
-        entities.put(position, entity);
+
+        if (isInBounds(position)) {
+            entities.put(position, entity);
+        } else {
+            throw new
+        }
     }
 
     public void removeEntity(Position position) {

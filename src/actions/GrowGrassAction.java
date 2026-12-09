@@ -1,3 +1,9 @@
+package actions;
+
+import entities.Grass;
+import map.SimulationMap;
+import position.Position;
+
 import java.util.Random;
 
 public class GrowGrassAction implements Action {

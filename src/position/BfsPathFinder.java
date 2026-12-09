@@ -1,3 +1,5 @@
+package position;
+
 import java.util.*;
 
 public class BfsPathFinder {
@@ -42,8 +44,13 @@ public class BfsPathFinder {
     }
 
     private boolean canEnter(Position neighbor, PathSearch search, Set<Position> visited) {
-        if (visited.contains(neighbor)) return false;
-        if (!search.map().isInBounds(neighbor)) return false;
+        if (visited.contains(neighbor)) {
+            return false;
+        }
+        if (!search.map().isInBounds(neighbor)) {
+            return false;
+        }
+
         return search.map().getEntity(neighbor).isEmpty() || neighbor.equals(search.target());
     }
 

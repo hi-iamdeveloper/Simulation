@@ -1,3 +1,8 @@
+package map;
+
+import entities.Entity;
+import position.Position;
+
 import java.util.Optional;
 
 public class Renderer {

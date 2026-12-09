@@ -1,3 +1,9 @@
+package map;
+
+import actions.Action;
+import actions.GrowGrassAction;
+import actions.MoveCreaturesAction;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,7 +34,7 @@ public class Simulation {
         running = false;
     }
 
-    public void startSimulation() {
+    public void start() {
         while (running) {
             nextTurn();
             try {

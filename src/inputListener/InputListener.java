@@ -1,3 +1,7 @@
+package inputListener;
+
+import map.Simulation;
+
 import java.util.Scanner;
 
 public class InputListener {

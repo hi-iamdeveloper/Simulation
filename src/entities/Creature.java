@@ -1,3 +1,7 @@
+package entities;
+
+import map.SimulationMap;
+
 import java.util.*;
 
 public abstract class Creature extends Entity {
