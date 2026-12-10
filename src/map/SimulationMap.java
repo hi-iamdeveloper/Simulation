@@ -47,6 +47,10 @@ public class SimulationMap {
             return;
         }
 
+        if (!isInBounds(to)) {
+            return;
+        }
+
         if (!isCellEmpty(to)) {
             return;
         }

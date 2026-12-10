@@ -1,8 +1,8 @@
 package entities;
 
 import map.SimulationMap;
-import position.BfsPathFinder;
-import position.PathSearch;
+import path.BfsPathFinder;
+import path.PathSearch;
 import position.Position;
 
 import java.util.ArrayList;

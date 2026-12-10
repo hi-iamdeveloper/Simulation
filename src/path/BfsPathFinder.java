@@ -1,4 +1,6 @@
-package position;
+package path;
+
+import position.Position;
 
 import java.util.*;
 

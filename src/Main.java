@@ -18,6 +18,8 @@ void main() {
         return;
     }
 
+
     new InputListener(simulation).start();
+    System.out.println("Симуляция начата, для выхода напишите \"q\"");
     simulation.start();
 }
