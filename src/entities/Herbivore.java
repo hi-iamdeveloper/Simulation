@@ -15,10 +15,6 @@ public class Herbivore extends Creature {
 
     private final BfsPathFinder finder = new BfsPathFinder();
 
-    public Herbivore() {
-        super('R');
-    }
-
     @Override
     public void makeMove(SimulationMap map) {
         Optional<Position> myPosOpt = map.getPosition(this);

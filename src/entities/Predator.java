@@ -13,10 +13,6 @@ public class Predator extends Creature {
 
     private final BfsPathFinder finder = new BfsPathFinder();
 
-    public Predator() {
-        super('W');
-    }
-
     @Override
     public void makeMove(SimulationMap map) {
         Optional<Position> myPosOpt = map.getPosition(this);
