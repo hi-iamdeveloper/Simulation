@@ -13,6 +13,7 @@ public class Simulation {
 
     private final SimulationMap map;
     private final Renderer renderer;
+    private final List<Action> initActions;
     private final List<Action> turnActions;
     private int turn;
     private volatile boolean running = true;
@@ -20,14 +21,19 @@ public class Simulation {
     public Simulation(SimulationMap map) {
         this.map = map;
         this.renderer = new Renderer();
+        this.initActions = new ArrayList<>();
         this.turnActions = new ArrayList<>();
         this.turnActions.add(new MoveCreaturesAction());
         this.turnActions.add(new GrowGrassAction());
         this.turn = 0;
     }
 
-    public SimulationMap getMap() {
-        return map;
+    public void addInitAction(Action action) {
+        initActions.add(action);
+    }
+
+    public void addTurnAction(Action action) {
+        turnActions.add(action);
     }
 
     public void stop() {
@@ -35,6 +41,8 @@ public class Simulation {
     }
 
     public void start() {
+        runInitActions();
+
         while (running) {
             nextTurn();
             try {
@@ -45,6 +53,12 @@ public class Simulation {
             }
         }
         System.out.println("Симуляция остановлена на ходу " + turn);
+    }
+
+    private void runInitActions() {
+        for (Action action : initActions) {
+            action.execute(map);
+        }
     }
 
     private void nextTurn() {
