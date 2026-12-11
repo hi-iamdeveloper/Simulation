@@ -17,8 +17,8 @@ public class Simulation {
     private int turn;
     private volatile boolean running = true;
 
-    public Simulation(int width, int height) {
-        this.map = new SimulationMap(width, height);
+    public Simulation(SimulationMap map) {
+        this.map = map;
         this.renderer = new Renderer();
         this.turnActions = new ArrayList<>();
         this.turnActions.add(new MoveCreaturesAction());

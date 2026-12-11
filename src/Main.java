@@ -9,8 +9,7 @@ import position.Position;
 import exceptions.*;
 
 void main() {
-    Simulation simulation = new Simulation(20, 10);
-    SimulationMap map = simulation.getMap();
+    SimulationMap map = new SimulationMap(20, 10);
 
     try {
         map.placeEntities();
@@ -18,6 +17,7 @@ void main() {
         return;
     }
 
+    Simulation simulation = new Simulation(map);
 
     new InputListener(simulation).start();
     System.out.println("Симуляция начата, для выхода напишите \"q\"");

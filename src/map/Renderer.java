@@ -18,8 +18,6 @@ public class Renderer {
         }
     }
 
-
-
     private String getCellSymbol(SimulationMap map, Position position) {
         Optional<Entity> entityOptional = map.getEntity(position);
         if (entityOptional.isPresent()) {
