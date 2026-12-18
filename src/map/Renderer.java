@@ -32,10 +32,11 @@ public class Renderer {
     }
 
     private static final Map<Class<? extends Entity>, String> SPRITES = Map.of(
-            Predator.class,  "\u001B[31mW\u001B[0m",  // красный W
-            Herbivore.class, "\u001B[37mR\u001B[0m",  // белый R
+            Predator.class,  "\u001B[31mP\u001B[0m",  // красный P
+            Herbivore.class, "\u001B[37mH\u001B[0m",  // белый H
             Grass.class,     "\u001B[32mg\u001B[0m",  // зелёный g
             Rock.class,      "\u001B[90m#\u001B[0m"   // серый #
     ); // к сожалению сколько бы я не пытался, но идеешка упорно отказывалась нормально показывать эмодзи
-       // поэтому я решил остановиться на разукрашенных буквах
+    // поэтому я решил остановиться на разукрашенных буквах
+
 }

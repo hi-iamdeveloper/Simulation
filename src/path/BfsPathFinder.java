@@ -7,14 +7,14 @@ import java.util.*;
 public class BfsPathFinder {
 
     public List<Position> findPath(PathSearch search) {
-        Map<Position, Position> cameFrom = findPathMap(search);
-        if (cameFrom == null) {
+        Optional<Map<Position, Position>> cameFrom = findPathMap(search);
+        if (cameFrom.isEmpty()) {
             return List.of();
         }
-        return reconstructPath(cameFrom, search);
+        return reconstructPath(cameFrom.get(), search);
     }
 
-    private Map<Position, Position> findPathMap(PathSearch search) {
+    private Optional<Map<Position, Position>> findPathMap(PathSearch search) {
         Queue<Position> queue = new LinkedList<>();
         Set<Position> visited = new HashSet<>();
         Map<Position, Position> cameFrom = new HashMap<>();
@@ -29,7 +29,7 @@ public class BfsPathFinder {
             Position current = queue.poll();
 
             if (current.equals(target)) {
-                return cameFrom;
+                return Optional.of(cameFrom);
             }
 
             for (Position neighbor : getNeighbors(current)) {
@@ -42,7 +42,7 @@ public class BfsPathFinder {
             }
         }
 
-        return null;
+        return Optional.empty();
     }
 
     private boolean canEnter(Position neighbor, PathSearch search, Set<Position> visited) {
