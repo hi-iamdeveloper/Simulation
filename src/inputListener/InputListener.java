@@ -25,6 +25,10 @@ public class InputListener {
             if (input.equals("q")) {
                 simulation.stop();
                 break;
+            } else if (input.equals("p")) {
+                simulation.pause();
+            } else if (input.equals("r")) {
+                simulation.resume();
             }
         }
     }

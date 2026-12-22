@@ -1,8 +1,11 @@
 import actions.InitializeWorldAction;
 import inputListener.InputListener;
 import map.MapFactory;
+import map.Renderer;
 import map.Simulation;
 import map.SimulationMap;
+
+Renderer renderer = Renderer.getInstance();
 
 void main() {
     SimulationMap map = new MapFactory().create(20, 10);
@@ -11,6 +14,11 @@ void main() {
     simulation.addInitAction(new InitializeWorldAction());
 
     new InputListener(simulation).start();
-    System.out.println("Симуляция начата, для выхода напишите \"q\"");
+    printStartMessage();
     simulation.start();
+}
+
+public void printStartMessage() {
+    System.out.println("Симуляция начата!");
+    renderer.printMenu();
 }

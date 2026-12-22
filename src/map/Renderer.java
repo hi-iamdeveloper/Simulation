@@ -8,6 +8,15 @@ import java.util.Optional;
 
 public class Renderer {
 
+    private static final Renderer INSTANCE = new Renderer();
+
+    private Renderer() {
+    }
+
+    public static Renderer getInstance() {
+        return INSTANCE;
+    }
+
     public void render(SimulationMap map) {
         for (int y = 0; y < map.getHeight(); y++) {
             for (int x = 0; x < map.getWidth(); x++) {
@@ -38,5 +47,11 @@ public class Renderer {
             Rock.class,      "\u001B[90m#\u001B[0m"   // серый #
     ); // к сожалению сколько бы я не пытался, но идеешка упорно отказывалась нормально показывать эмодзи
     // поэтому я решил остановиться на разукрашенных буквах
+
+    public void printMenu() {
+        System.out.println("Для паузы симуляции - \"p\"");
+        System.out.println("Для остановки симуляции - \"q\"");
+        System.out.println("Для возобновления симуляции после паузын - \"r\"");
+    }
 
 }

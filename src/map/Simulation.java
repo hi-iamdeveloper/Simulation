@@ -4,6 +4,7 @@ import actions.Action;
 import actions.GrowGrassAction;
 import actions.MoveCreaturesAction;
 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,10 +18,11 @@ public class Simulation {
     private final List<Action> turnActions;
     private int turn;
     private volatile boolean running = true;
+    private volatile boolean paused = false;
 
     public Simulation(SimulationMap map) {
         this.map = map;
-        this.renderer = new Renderer();
+        this.renderer = Renderer.getInstance();
         this.initActions = new ArrayList<>();
         this.turnActions = new ArrayList<>();
         this.turnActions.add(new MoveCreaturesAction());
@@ -36,14 +38,33 @@ public class Simulation {
         turnActions.add(action);
     }
 
-    public void stop() {
+    synchronized public void stop() {
         running = false;
+        notifyAll();
+        renderer.printMenu();
+    }
+
+    synchronized public void pause() {
+        paused = true;
+        System.out.println("Симуляция на паузе");
+        renderer.printMenu();
+    }
+
+    synchronized public void resume() {
+        paused = false;
+        notifyAll();
+        renderer.printMenu();
     }
 
     public void start() {
         runInitActions();
 
         while (running) {
+
+            if (!canProceed()) {
+                break;
+            }
+
             nextTurn();
             try {
                 Thread.sleep(TURN_DELAY_MS);
@@ -53,6 +74,22 @@ public class Simulation {
             }
         }
         System.out.println("Симуляция остановлена на ходу " + turn);
+    }
+
+    private synchronized boolean canProceed() {
+        while (paused && running) {
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                System.err.println("thread has been interrupted");
+                e.printStackTrace();
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
+
+        return running;
+
     }
 
     private void runInitActions() {
@@ -77,4 +114,5 @@ public class Simulation {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+
 }
