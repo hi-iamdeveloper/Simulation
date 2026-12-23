@@ -1,5 +1,5 @@
 import actions.InitializeWorldAction;
-import inputListener.InputListener;
+import inputListener.SimulationController;
 import map.MapFactory;
 import map.Renderer;
 import map.Simulation;
@@ -13,7 +13,7 @@ void main() {
 
     simulation.addInitAction(new InitializeWorldAction());
 
-    new InputListener(simulation).start();
+    new SimulationController(simulation).start();
     printStartMessage();
     simulation.start();
 }

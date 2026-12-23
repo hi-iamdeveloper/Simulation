@@ -19,6 +19,7 @@ public class Simulation {
     private int turn;
     private volatile boolean running = true;
     private volatile boolean paused = false;
+    private volatile boolean stepRequested = false;
 
     public Simulation(SimulationMap map) {
         this.map = map;
@@ -56,6 +57,13 @@ public class Simulation {
         renderer.printMenu();
     }
 
+    synchronized public void step() {
+        paused = true;
+        stepRequested = true;
+        notifyAll();
+        renderer.printMenu();
+    }
+
     public void start() {
         runInitActions();
 
@@ -77,7 +85,7 @@ public class Simulation {
     }
 
     private synchronized boolean canProceed() {
-        while (paused && running) {
+        while (paused && running && !stepRequested) {
             try {
                 wait();
             } catch (InterruptedException e) {
@@ -88,6 +96,7 @@ public class Simulation {
             }
         }
 
+        stepRequested = false;
         return running;
 
     }
