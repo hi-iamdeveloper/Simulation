@@ -18,23 +18,6 @@ public class SimulationMap {
         this.entities = new HashMap<>();
     }
 
-    public void placeEntities() {
-            placeEntity(new Rock(), new Position(3, 3));
-            placeEntity(new Rock(), new Position(12, 2));
-            placeEntity(new Rock(), new Position(7, 7));
-
-            placeEntity(new Herbivore(), new Position(10, 5));
-            placeEntity(new Herbivore(), new Position(2, 8));
-            placeEntity(new Herbivore(), new Position(17, 4));
-            placeEntity(new Herbivore(), new Position(5, 1));
-
-            placeEntity(new Predator(), new Position(4, 2));
-
-            placeEntity(new Grass(), new Position(7, 2));
-            placeEntity(new Grass(), new Position(14, 4));
-            placeEntity(new Grass(), new Position(5, 1));
-    }
-
     public void moveEntity(Entity entity, Position to) {
         Optional<Position> fromOpt = getPosition(entity);
         if (fromOpt.isEmpty()) {
@@ -57,15 +40,6 @@ public class SimulationMap {
 
         entities.remove(from);
         entities.put(to, entity);
-    }
-
-    public void placeEntity(Entity entity, Position position) throws notInBoundException {
-
-        if (isInBounds(position)) {
-            entities.put(position, entity);
-        } else  {
-            throw new notInBoundException(entity, position);
-        }
     }
 
     public void removeEntity(Position position) {
@@ -106,6 +80,17 @@ public class SimulationMap {
             }
         }
         return result;
+    }
+
+    public void placeEntity(Entity entity, Position position) throws NotInBoundException {
+
+        if (!isInBounds(position)) {
+            throw new NotInBoundException(entity, position);
+        } else if (!isCellEmpty(position))  {
+            throw new CellOccupiedException(position);
+        } else {
+            entities.put(position, entity);
+        }
     }
 
     public int getWidth() {
