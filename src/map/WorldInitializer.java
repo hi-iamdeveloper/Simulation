@@ -15,16 +15,17 @@ public class WorldInitializer {
     private final Random random = new Random();
 
     public void init(SimulationMap map) {
+
         try {
             placeEntities(map);
         } catch (NotInBoundException e) {
-            throw new RuntimeException("Не удалось разместить сущности", e);
+            throw new RuntimeException("Couldn't place entities", e);
         }
     }
 
     private void placeEntities(SimulationMap map) {
 
-        if (countTotalEntities() > map.getWidth() * map.getHeight()) {
+        if (countTotalEntities() > map.getSize()) {
             throw new IllegalArgumentException("Too many entities to place (" + countTotalEntities() + ") for map capacity (" + map.getWidth() * map.getHeight() + ")");
         }
 

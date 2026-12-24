@@ -86,11 +86,12 @@ public class SimulationMap {
 
         if (!isInBounds(position)) {
             throw new NotInBoundException(entity, position);
-        } else if (!isCellEmpty(position))  {
+        } else if (!isCellEmpty(position)) {
             throw new CellOccupiedException(position);
-        } else {
-            entities.put(position, entity);
         }
+
+        entities.put(position, entity);
+
     }
 
     public int getWidth() {
@@ -99,5 +100,9 @@ public class SimulationMap {
 
     public int getHeight() {
         return height;
+    }
+
+    public int getSize() {
+        return getWidth() * getHeight();
     }
 }
