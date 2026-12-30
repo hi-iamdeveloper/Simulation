@@ -51,7 +51,7 @@ public class Renderer {
     public void printMenu() {
         System.out.println("Для паузы симуляции - \"p\"");
         System.out.println("Для остановки симуляции - \"q\"");
-        System.out.println("Для возобновления симуляции после паузын - \"r\"");
+        System.out.println("Для возобновления симуляции после паузы - \"r\"");
         System.out.println("Чтобы сделать только 1 ход - \"t\"");
     }
 
