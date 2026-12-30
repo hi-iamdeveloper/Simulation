@@ -15,10 +15,10 @@ void main() {
 
     new SimulationController(simulation).start();
     printStartMessage();
+    renderer.printMenu();
     simulation.start();
 }
 
 public void printStartMessage() {
     System.out.println("Симуляция начата!");
-    renderer.printMenu();
 }

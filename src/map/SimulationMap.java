@@ -18,30 +18,6 @@ public class SimulationMap {
         this.entities = new HashMap<>();
     }
 
-    public void moveEntity(Entity entity, Position to) {
-        Optional<Position> fromOpt = getPosition(entity);
-        if (fromOpt.isEmpty()) {
-            return;
-        }
-
-        Position from = fromOpt.get();
-
-        if (from.equals(to)) {
-            return;
-        }
-
-        if (!isInBounds(to)) {
-            return;
-        }
-
-        if (!isCellEmpty(to)) {
-            return;
-        }
-
-        entities.remove(from);
-        entities.put(to, entity);
-    }
-
     public void removeEntity(Position position) {
         entities.remove(position);
     }

@@ -75,9 +75,8 @@ public class Herbivore extends Creature {
             fleeTarget = findAlternativeFleeTarget(myPos, predatorPos, map);
         }
 
-        if (fleeTarget != null) {
-            map.moveEntity(this, fleeTarget);
-        }
+        moveTo(fleeTarget, map);
+
     }
 
     private Position findAlternativeFleeTarget(Position myPos, Position predatorPos, SimulationMap map) {

@@ -1,5 +1,6 @@
 package entities;
 
+import map.Simulation;
 import map.SimulationMap;
 import path.BfsPathFinder;
 import path.PathSearch;
@@ -19,7 +20,7 @@ public abstract class Creature extends Entity {
         if (path.isEmpty()) {
             return;
         }
-        map.moveEntity(this, path.getFirst());
+        moveTo(path.getFirst(), map);
     }
 
     protected List<Position> findPositionsByType(SimulationMap map, Class<? extends Entity> targetType) {
@@ -42,6 +43,24 @@ public abstract class Creature extends Entity {
         return Optional.of(findNearest(from, positions));
     }
 
+    protected void moveTo(Position to, SimulationMap map) {
+        Optional<Position> fromOpt = map.getPosition(this);
+
+        if (fromOpt.isEmpty()) {
+            return;
+        }
+
+        Position from = fromOpt.get();
+
+        if (isMoveValid(from, to, map)) {
+            map.removeEntity(from);
+            map.placeEntity(this, to);
+        }
+
+
+
+    }
+
     private Position findNearest(Position from, List<Position> positions) {
         Position nearest = positions.getFirst();
         int minDistance = from.distanceTo(nearest);
@@ -54,5 +73,14 @@ public abstract class Creature extends Entity {
             }
         }
         return nearest;
+    }
+
+    private boolean isMoveValid(Position from, Position to, SimulationMap map) {
+
+        if (to == null) {
+            return false;
+        }
+
+        return !from.equals(to) && map.isInBounds(to) && map.isCellEmpty(to);
     }
 }
